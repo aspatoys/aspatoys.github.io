@@ -3,6 +3,7 @@ export type ReleaseInfo = {
   displayVersion: string;
   publishedDate: string;
   releaseUrl: string;
+  cnbReleaseUrl: string;
 };
 
 export type EcosystemReleases = {
@@ -13,25 +14,30 @@ export type EcosystemReleases = {
 
 const FALLBACK_RELEASES: EcosystemReleases = {
   toysWindows: {
-    tag: "v3.1.3",
-    displayVersion: "v3.1.3",
-    publishedDate: "2026-12-14",
+    tag: "v3.2.1",
+    displayVersion: "v3.2.1",
+    publishedDate: "2026-12-16",
     releaseUrl:
       "https://github.com/higashitaniyume/AstralParty.Toys/releases/latest",
+    cnbReleaseUrl:
+      "https://cnb.cool/aspatoys/AstralParty.Toys/-/releases/latest",
   },
   cesiumLoader: {
-    tag: "modloader-4.4.3",
-    displayVersion: "v4.4.3",
-    publishedDate: "2026-12-14",
+    tag: "modloader-4.4.7",
+    displayVersion: "v4.4.7",
+    publishedDate: "2026-12-16",
     releaseUrl:
       "https://github.com/higashitaniyume/CesiumLoader/releases/latest",
+    cnbReleaseUrl: "https://cnb.cool/aspatoys/CesiumLoader/-/releases/latest",
   },
   toysAndroid: {
-    tag: "v2.1.1",
-    displayVersion: "v2.1.1",
-    publishedDate: "2026-12-14",
+    tag: "v2.2.0",
+    displayVersion: "v2.2.0",
+    publishedDate: "2026-12-16",
     releaseUrl:
       "https://github.com/aspatoys/AstralParty.Toys.Android/releases/latest",
+    cnbReleaseUrl:
+      "https://cnb.cool/aspatoys/AstralParty.Toys.Android/-/releases/latest",
   },
 };
 
@@ -86,6 +92,7 @@ async function fetchRepoRelease(
         ? data.published_at.slice(0, 10)
         : fallback.publishedDate,
       releaseUrl: data.html_url || fallback.releaseUrl,
+      cnbReleaseUrl: fallback.cnbReleaseUrl,
     };
   } catch {
     return fallback;

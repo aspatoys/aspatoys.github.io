@@ -375,22 +375,20 @@ export function LandingContent({
                     </a>
 
                     <a
-                      href={releases.toysWindows.releaseUrl}
+                      href={releases.toysAndroid.cnbReleaseUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={copy.hero.cnbMobileAriaLabel}
                       className={buttonClassName({
-                        variant: "outline",
+                        variant: "cyan",
                         size: "lg",
                       })}
                     >
-                      <FaWindows
+                      <Download
                         className="size-4 text-cyan-ink"
                         aria-hidden="true"
                       />
-                      <span>{copy.hero.primaryCta}</span>
-                      <span className="font-mono text-xs text-cyan-ink tabular-nums">
-                        {releases.toysWindows.displayVersion}
-                      </span>
+                      <span>{copy.hero.cnbCta}</span>
                     </a>
                   </>
                 ) : (
@@ -413,22 +411,20 @@ export function LandingContent({
                     </a>
 
                     <a
-                      href={releases.cesiumLoader.releaseUrl}
+                      href={releases.toysWindows.cnbReleaseUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={copy.hero.cnbDesktopAriaLabel}
                       className={buttonClassName({
-                        variant: "outline",
+                        variant: "cyan",
                         size: "lg",
                       })}
                     >
-                      <Cpu
+                      <Download
                         className="size-4 text-cyan-ink"
                         aria-hidden="true"
                       />
-                      <span>{copy.hero.secondaryCta}</span>
-                      <span className="font-mono text-xs text-cyan-ink tabular-nums">
-                        {releases.cesiumLoader.displayVersion}
-                      </span>
+                      <span>{copy.hero.cnbCta}</span>
                     </a>
                   </>
                 )}
@@ -658,9 +654,27 @@ export function LandingContent({
                       </a>
 
                       <a
+                        href={release.cnbReleaseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${copy.coreSection.cnbAction} — ${project.name}`}
+                        className={buttonClassName({
+                          variant: isPrimaryAccent ? "cyan" : "outline",
+                          size: "sm",
+                        })}
+                      >
+                        <Zap
+                          className="size-3.5 text-cyan-ink"
+                          aria-hidden="true"
+                        />
+                        <span>{copy.coreSection.cnbAction}</span>
+                      </a>
+
+                      <a
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${project.secondaryAction} — ${project.name}`}
                         className={buttonClassName({
                           variant: "outline",
                           size: "sm",
@@ -781,15 +795,28 @@ export function LandingContent({
                     </a>
 
                     {androidRelease ? (
-                      <a
-                        href={androidRelease.releaseUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-cyan-ink transition-colors hover:text-[var(--theme-primary)]"
-                      >
-                        <Download className="size-3" aria-hidden="true" />
-                        <span>{copy.ecosystemSection.downloadLatest}</span>
-                      </a>
+                      <div className="flex items-center gap-3">
+                        <a
+                          href={androidRelease.cnbReleaseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${copy.ecosystemSection.cnbDownload} — ${repo.name}`}
+                          className="inline-flex min-h-6 items-center gap-1 font-mono text-[11px] font-medium text-cyan-ink transition-colors hover:text-[var(--theme-primary)]"
+                        >
+                          <Zap className="size-3" aria-hidden="true" />
+                          <span>{copy.ecosystemSection.cnbDownload}</span>
+                        </a>
+                        <a
+                          href={androidRelease.releaseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${copy.ecosystemSection.downloadLatest} — ${repo.name}`}
+                          className="inline-flex min-h-6 items-center gap-1 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:text-[var(--theme-primary)]"
+                        >
+                          <Download className="size-3" aria-hidden="true" />
+                          <span>{copy.ecosystemSection.downloadLatest}</span>
+                        </a>
+                      </div>
                     ) : repo.liveUrl && repo.liveLabel ? (
                       <a
                         href={repo.liveUrl}
@@ -934,7 +961,7 @@ export function LandingContent({
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-2">
+                  <div className="mt-5 flex flex-wrap items-center gap-2 pt-2">
                     <a
                       href={step.actionHref}
                       target={step.external ? "_blank" : undefined}
@@ -947,6 +974,21 @@ export function LandingContent({
                       <span>{step.actionLabel}</span>
                       <ArrowUpRight className="size-3" aria-hidden="true" />
                     </a>
+                    {step.cnbActionHref && step.cnbActionLabel ? (
+                      <a
+                        href={step.cnbActionHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${step.cnbActionLabel} — ${step.title}`}
+                        className={buttonClassName({
+                          variant: "cyan",
+                          size: "xs",
+                        })}
+                      >
+                        <span>{step.cnbActionLabel}</span>
+                        <ArrowUpRight className="size-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               );

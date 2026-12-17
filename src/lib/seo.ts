@@ -143,6 +143,7 @@ export function buildWebsiteJsonLd(
       logo: toAbsoluteUrl("/logo.webp"),
       sameAs: [
         LINKS.orgGitHub,
+        LINKS.orgCnb,
         LINKS.forgeMarket,
         LINKS.replayWeb,
         LINKS.discordUrl,

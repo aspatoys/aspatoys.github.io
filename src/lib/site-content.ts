@@ -2,17 +2,23 @@ export type Locale = "zh" | "en";
 
 export const LINKS = {
   orgGitHub: "https://github.com/aspatoys",
+  orgCnb: "https://cnb.cool/aspatoys",
   toysWindowsRepo: "https://github.com/higashitaniyume/AstralParty.Toys",
   toysWindowsLatest:
     "https://github.com/higashitaniyume/AstralParty.Toys/releases/latest",
+  toysWindowsCnbLatest:
+    "https://cnb.cool/aspatoys/AstralParty.Toys/-/releases/latest",
   cesiumRepo: "https://github.com/higashitaniyume/CesiumLoader",
   cesiumLatest:
     "https://github.com/higashitaniyume/CesiumLoader/releases/latest",
+  cesiumCnbLatest: "https://cnb.cool/aspatoys/CesiumLoader/-/releases/latest",
   cesiumSdkDocs:
     "https://github.com/higashitaniyume/CesiumLoader/blob/master/docs/SDK-Overview.md",
   androidRepo: "https://github.com/aspatoys/AstralParty.Toys.Android",
   androidLatest:
     "https://github.com/aspatoys/AstralParty.Toys.Android/releases/latest",
+  androidCnbLatest:
+    "https://cnb.cool/aspatoys/AstralParty.Toys.Android/-/releases/latest",
   workbenchRepo:
     "https://github.com/aspatoys/AstralParty.Toys.ContentPatcherWorkbench",
   spectatorRepo: "https://github.com/aspatoys/AstralPartySpectator",
@@ -103,6 +109,8 @@ export type QuickStartStep = {
   detail: string;
   actionLabel: string;
   actionHref: string;
+  cnbActionLabel?: string;
+  cnbActionHref?: string;
   external?: boolean;
 };
 
@@ -132,7 +140,9 @@ export type SiteCopy = {
     primaryCta: string;
     mobilePrimaryCta: string;
     mobileRequirementHint: string;
-    secondaryCta: string;
+    cnbCta: string;
+    cnbDesktopAriaLabel: string;
+    cnbMobileAriaLabel: string;
     tertiaryCta: string;
     quickRoutes: QuickRouteItem[];
     androidQuickRoute: QuickRouteItem;
@@ -141,6 +151,7 @@ export type SiteCopy = {
     eyebrow: string;
     title: string;
     description: string;
+    cnbAction: string;
     projects: CoreProjectItem[];
     androidProject: CoreProjectItem;
   };
@@ -150,6 +161,7 @@ export type SiteCopy = {
     description: string;
     viewRepo: string;
     downloadLatest: string;
+    cnbDownload: string;
     repos: EcosystemRepoItem[];
   };
   servicesSection: {
@@ -206,7 +218,9 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       primaryCta: "下载 Windows 版",
       mobilePrimaryCta: "下载 Android 版",
       mobileRequirementHint: "Android 9+ · 配合 Shizuku 或 Root 使用",
-      secondaryCta: "CesiumLoader",
+      cnbCta: "CNB 国内下载",
+      cnbDesktopAriaLabel: "CNB 国内下载 Windows 版",
+      cnbMobileAriaLabel: "CNB 国内下载 Android 版",
       tertiaryCta: "Forge 市场",
       androidQuickRoute: {
         code: "01",
@@ -257,6 +271,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: "01 // CORE",
       title: "核心项目",
       description: "桌面端玩家工具与底层模组加载框架。",
+      cnbAction: "CNB 国内源",
       androidProject: {
         id: "android",
         roleTag: "安卓移动端",
@@ -353,6 +368,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       description: "覆盖移动端、专业创作 IDE、观战服务端与社区移植。",
       viewRepo: "仓库",
       downloadLatest: "下载",
+      cnbDownload: "CNB",
       repos: [
         {
           id: "android",
@@ -457,6 +473,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
           detail: "运行 WinGet 命令或下载自包含安装包，已内置 CesiumLoader。",
           actionLabel: "前往 Releases",
           actionHref: LINKS.toysWindowsLatest,
+          cnbActionLabel: "CNB 国内源",
+          cnbActionHref: LINKS.toysWindowsCnbLatest,
           external: true,
         },
         {
@@ -467,6 +485,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
           detail: "安装 APK 并配合 Shizuku / Root，即可管理模组与资源包。",
           actionLabel: "下载 APK",
           actionHref: LINKS.androidLatest,
+          cnbActionLabel: "CNB 国内源",
+          cnbActionHref: LINKS.androidCnbLatest,
           external: true,
         },
         {
@@ -506,6 +526,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         { label: "CesiumLoader", href: LINKS.cesiumRepo },
         { label: "Forge 市场", href: LINKS.forgeMarket },
         { label: "在线复盘", href: LINKS.replayWeb },
+        { label: "CNB 镜像", href: LINKS.orgCnb },
         { label: "GitHub 组织", href: LINKS.orgGitHub },
       ],
     },
@@ -538,7 +559,9 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       primaryCta: "Download for Windows",
       mobilePrimaryCta: "Download for Android",
       mobileRequirementHint: "Android 9+ · Requires Shizuku or Root",
-      secondaryCta: "CesiumLoader",
+      cnbCta: "CNB Mirror",
+      cnbDesktopAriaLabel: "CNB Mirror — Download for Windows",
+      cnbMobileAriaLabel: "CNB Mirror — Download for Android",
       tertiaryCta: "Forge Market",
       androidQuickRoute: {
         code: "01",
@@ -589,6 +612,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       eyebrow: "01 // CORE",
       title: "Core Projects",
       description: "Flagship desktop companion and underlying mod framework.",
+      cnbAction: "CNB Mirror",
       androidProject: {
         id: "android",
         roleTag: "ANDROID APP",
@@ -689,6 +713,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         "Mobile clients, native authoring IDE, PVE spectator server, and community ports.",
       viewRepo: "Repo",
       downloadLatest: "Download",
+      cnbDownload: "CNB",
       repos: [
         {
           id: "android",
@@ -803,6 +828,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
             "Run WinGet or grab the self-contained installer — CesiumLoader included.",
           actionLabel: "Open Releases",
           actionHref: LINKS.toysWindowsLatest,
+          cnbActionLabel: "CNB Mirror",
+          cnbActionHref: LINKS.toysWindowsCnbLatest,
           external: true,
         },
         {
@@ -814,6 +841,8 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
             "Install the APK with Shizuku or Root to manage mobile mods and packs.",
           actionLabel: "Download APK",
           actionHref: LINKS.androidLatest,
+          cnbActionLabel: "CNB Mirror",
+          cnbActionHref: LINKS.androidCnbLatest,
           external: true,
         },
         {
@@ -855,6 +884,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
         { label: "CesiumLoader", href: LINKS.cesiumRepo },
         { label: "Forge Market", href: LINKS.forgeMarket },
         { label: "Replay Web", href: LINKS.replayWeb },
+        { label: "CNB Mirror", href: LINKS.orgCnb },
         { label: "GitHub Org", href: LINKS.orgGitHub },
       ],
     },
