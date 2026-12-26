@@ -27,8 +27,10 @@ export const LINKS = {
   linuxRepo: "https://github.com/ParticleG/AstralParty.Toys.Linux",
   forgeMarket: "https://forge.hiynet.com",
   replayWeb: "https://replay.astralparty.org",
-  qqGroupPrimaryUrl:
+  qqGroup1Url:
     "https://qm.qq.com/cgi-bin/qm/qr?k=tYrqev4U2Xr2PPAA4EkILA0NKmP3zgeU&jump_from=webapi&authKey=jHiIqsg0jEV53dBtQ9V3qXohKKHwLDGmfWprcrg7gueM9pU9iz+ST/QHR6d1j3wa",
+  qqGroup2Url:
+    "https://qm.qq.com/cgi-bin/qm/qr?k=hdNymhlWG6hpneJRaz_KQBWwhDUoDsTN&jump_from=webapi&authKey=Z0K81bVlJ0c0wN4pO2EKOmudeBnc+AC3aR1UiYY3UXObTHdfvrnJIxfE+KxDyfZX",
   qqChannelUrl: "https://pd.qq.com/s/0jt9c30c1p",
   discordUrl: "https://discord.gg/SZaYSwGX94",
   supportUrl:

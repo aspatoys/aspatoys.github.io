@@ -70,8 +70,24 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </span>
             <span className="inline-flex flex-wrap items-center gap-1.5 text-[11px]">
               <span>{copy.qqGroupsLabel}</span>
+              <span className="font-mono font-medium text-ink">1071939984</span>
+              <span aria-hidden="true" className="text-ink-muted">
+                /
+              </span>
               <a
-                href={LINKS.qqGroupPrimaryUrl}
+                href={LINKS.qqGroup2Url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 font-mono text-ink underline decoration-line-hover underline-offset-4 transition-colors hover:text-cyan-ink hover:decoration-cyan-ink"
+              >
+                <span>1132381330</span>
+                <ArrowUpRight className="size-3" aria-hidden="true" />
+              </a>
+              <span aria-hidden="true" className="text-ink-muted">
+                /
+              </span>
+              <a
+                href={LINKS.qqGroup1Url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-0.5 font-mono text-ink underline decoration-line-hover underline-offset-4 transition-colors hover:text-cyan-ink hover:decoration-cyan-ink"
@@ -79,10 +95,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <span>1078464597</span>
                 <ArrowUpRight className="size-3" aria-hidden="true" />
               </a>
-              <span aria-hidden="true" className="text-ink-muted">
-                /
-              </span>
-              <span className="font-mono text-ink">1132381330</span>
             </span>
             <span aria-hidden="true" className="text-line-hover">
               /
