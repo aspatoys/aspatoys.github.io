@@ -36,7 +36,6 @@ import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { buttonClassName } from "@/components/ui/button-styles";
 import { RevealBlock } from "@/components/ui/motion-primitives";
-import type { EcosystemReleases } from "@/lib/releases";
 import {
   LINKS,
   SITE_COPY,
@@ -288,13 +287,7 @@ function ServicePreviewTile({ id }: { id: "forge" | "replay" }) {
   );
 }
 
-export function LandingContent({
-  locale,
-  releases,
-}: {
-  locale: Locale;
-  releases: EcosystemReleases;
-}) {
+export function LandingContent({ locale }: { locale: Locale }) {
   const copy = SITE_COPY[locale];
   const [isMobile, setIsMobile] = useState(false);
 
@@ -358,7 +351,7 @@ export function LandingContent({
                 {isMobile ? (
                   <>
                     <a
-                      href={releases.toysAndroid.releaseUrl}
+                      href={LINKS.androidLatest}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={buttonClassName({
@@ -369,13 +362,10 @@ export function LandingContent({
                     >
                       <FaAndroid className="size-4" aria-hidden="true" />
                       <span>{copy.hero.mobilePrimaryCta}</span>
-                      <span className="border-l border-white/30 pl-2 font-mono text-xs opacity-95 tabular-nums">
-                        {releases.toysAndroid.displayVersion}
-                      </span>
                     </a>
 
                     <a
-                      href={releases.toysAndroid.cnbReleaseUrl}
+                      href={LINKS.androidCnbLatest}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={copy.hero.cnbMobileAriaLabel}
@@ -394,7 +384,7 @@ export function LandingContent({
                 ) : (
                   <>
                     <a
-                      href={releases.toysWindows.releaseUrl}
+                      href={LINKS.toysWindowsLatest}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={buttonClassName({
@@ -405,13 +395,10 @@ export function LandingContent({
                     >
                       <FaWindows className="size-4" aria-hidden="true" />
                       <span>{copy.hero.primaryCta}</span>
-                      <span className="border-l border-white/30 pl-2 font-mono text-xs opacity-95 tabular-nums">
-                        {releases.toysWindows.displayVersion}
-                      </span>
                     </a>
 
                     <a
-                      href={releases.toysWindows.cnbReleaseUrl}
+                      href={LINKS.toysWindowsCnbLatest}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={copy.hero.cnbDesktopAriaLabel}
@@ -530,10 +517,19 @@ export function LandingContent({
               const isPrimaryAccent = index === 0;
               const release =
                 project.id === "android"
-                  ? releases.toysAndroid
+                  ? {
+                      releaseUrl: LINKS.androidLatest,
+                      cnbReleaseUrl: LINKS.androidCnbLatest,
+                    }
                   : project.id === "toys"
-                    ? releases.toysWindows
-                    : releases.cesiumLoader;
+                    ? {
+                        releaseUrl: LINKS.toysWindowsLatest,
+                        cnbReleaseUrl: LINKS.toysWindowsCnbLatest,
+                      }
+                    : {
+                        releaseUrl: LINKS.cesiumLatest,
+                        cnbReleaseUrl: LINKS.cesiumCnbLatest,
+                      };
 
               const projectIcon =
                 project.id === "android" ? (
@@ -577,15 +573,6 @@ export function LandingContent({
                           </p>
                         </div>
                       </div>
-
-                      <div className="hidden shrink-0 flex-col items-end font-mono text-[11px] tabular-nums sm:flex">
-                        <span className="font-semibold text-cyan-ink">
-                          {release.displayVersion}
-                        </span>
-                        <span className="text-[10px] text-ink-muted">
-                          {release.publishedDate}
-                        </span>
-                      </div>
                     </div>
 
                     <ul className="mt-5 space-y-2.5 border-t border-line-subtle pt-4 text-xs sm:text-[13px]">
@@ -620,9 +607,6 @@ export function LandingContent({
                           {tag}
                         </span>
                       ))}
-                      <span className="ml-auto font-mono text-[10px] text-cyan-ink tabular-nums sm:hidden">
-                        {release.displayVersion}
-                      </span>
                     </div>
                   </div>
 
@@ -727,8 +711,7 @@ export function LandingContent({
 
           <div className="mt-8 grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
             {ecosystemRepos.map((repo) => {
-              const androidRelease =
-                repo.releaseKey === "toysAndroid" ? releases.toysAndroid : null;
+              const isAndroidRelease = repo.releaseKey === "toysAndroid";
               const { tone, node } = renderRepoIcon(repo.icon);
 
               return (
@@ -747,11 +730,7 @@ export function LandingContent({
                           <h3 className="truncate text-sm font-bold tracking-tight text-ink transition-colors duration-[120ms] group-hover:text-[var(--theme-primary)]">
                             {repo.name}
                           </h3>
-                          {androidRelease ? (
-                            <span className="shrink-0 font-mono text-[11px] font-semibold text-cyan-ink tabular-nums">
-                              {androidRelease.displayVersion}
-                            </span>
-                          ) : repo.badgeNote ? (
+                          {repo.badgeNote ? (
                             <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
                               {repo.badgeNote}
                             </span>
@@ -794,10 +773,10 @@ export function LandingContent({
                       <ArrowUpRight className="size-3" aria-hidden="true" />
                     </a>
 
-                    {androidRelease ? (
+                    {isAndroidRelease ? (
                       <div className="flex items-center gap-3">
                         <a
-                          href={androidRelease.cnbReleaseUrl}
+                          href={LINKS.androidCnbLatest}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${copy.ecosystemSection.cnbDownload} — ${repo.name}`}
@@ -807,7 +786,7 @@ export function LandingContent({
                           <span>{copy.ecosystemSection.cnbDownload}</span>
                         </a>
                         <a
-                          href={androidRelease.releaseUrl}
+                          href={LINKS.androidLatest}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${copy.ecosystemSection.downloadLatest} — ${repo.name}`}

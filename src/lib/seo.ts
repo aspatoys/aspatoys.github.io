@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import type { EcosystemReleases } from "@/lib/releases";
 import { LINKS, SITE_COPY, type Locale } from "@/lib/site-content";
 
 export const SITE_URL = (
@@ -124,10 +123,7 @@ export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export function buildWebsiteJsonLd(
-  locale: Locale,
-  releases: EcosystemReleases
-) {
+export function buildWebsiteJsonLd(locale: Locale) {
   const copy = SITE_COPY[locale].meta;
   const homeUrl = toAbsoluteUrl(localePath(locale));
   const inLanguage = locale === "zh" ? "zh-Hans" : "en";
@@ -168,10 +164,8 @@ export function buildWebsiteJsonLd(
       alternateName: ["吉星派对工具箱", "Astral Party Toys"],
       applicationCategory: "GameApplication",
       operatingSystem: "Windows 10, Windows 11, Android, iOS",
-      softwareVersion: releases.toysWindows.displayVersion,
-      datePublished: releases.toysWindows.publishedDate,
       url: LINKS.toysWindowsRepo,
-      downloadUrl: releases.toysWindows.releaseUrl,
+      downloadUrl: LINKS.toysWindowsLatest,
       license: "https://www.gnu.org/licenses/agpl-3.0.html",
       description: SITE_COPY[locale].coreSection.projects[0].tagline,
       offers: {
@@ -189,10 +183,8 @@ export function buildWebsiteJsonLd(
       applicationCategory: "GameApplication",
       applicationSubCategory: "ModLoader",
       operatingSystem: "Windows, Android, iOS",
-      softwareVersion: releases.cesiumLoader.displayVersion,
-      datePublished: releases.cesiumLoader.publishedDate,
       url: LINKS.cesiumRepo,
-      downloadUrl: releases.cesiumLoader.releaseUrl,
+      downloadUrl: LINKS.cesiumLatest,
       license: "https://www.gnu.org/licenses/agpl-3.0.html",
       description: SITE_COPY[locale].coreSection.projects[1].tagline,
       offers: {
